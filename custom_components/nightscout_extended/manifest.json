@@ -8,6 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/djtremolo/ha-nightscout-extended/issues",
   "loggers": ["py_nightscout"],
-  "requirements": ["py-nightscout==1.2.2"],
   "version": "0.1.0"
 }
