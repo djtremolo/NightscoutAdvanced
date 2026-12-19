@@ -1,4 +1,4 @@
-"""Config flow for Nightscout Extended integration."""
+"""Config flow for Nightscout Advanced integration."""
 
 import logging
 from typing import Any, override

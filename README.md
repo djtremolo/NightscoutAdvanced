@@ -1,13 +1,13 @@
-# Nightscout Extended
+# Nightscout Advanced
 
 A Home Assistant custom integration that extends the core Nightscout data with AAPS/OpenAPS values and profile-derived entities.
 
 ## Installation with HACS
 
-1. Add `https://github.com/djtremolo/ha-nightscout-extended` as a custom HACS integration repository.
-2. Download **Nightscout Extended** in HACS.
+1. Add `https://github.com/djtremolo/NightscoutAdvanced` as a custom HACS integration repository.
+2. Download **Nightscout Advanced** in HACS.
 3. Restart Home Assistant.
-4. Add **Nightscout Extended** from **Settings > Devices & services > Add integration**.
+4. Add **Nightscout Advanced** from **Settings > Devices & services > Add integration**.
 
 ## Configuration
 

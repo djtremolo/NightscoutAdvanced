@@ -1,4 +1,4 @@
-"""The Nightscout Extended integration."""
+"""The Nightscout Advanced integration."""
 
 from py_nightscout import Api as NightscoutAPI
 

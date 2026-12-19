@@ -1,8 +1,8 @@
-"""Constants for the Nightscout Extended integration."""
+"""Constants for the Nightscout Advanced integration."""
 
 from homeassistant.const import UnitOfBloodGlucoseConcentration
 
-DOMAIN = "nightscout_extended"
+DOMAIN = "nightscout_advanced"
 
 CONF_GLUCOSE_UNIT = "glucose_unit"
 DEFAULT_GLUCOSE_UNIT = UnitOfBloodGlucoseConcentration.MILLIGRAMS_PER_DECILITER
