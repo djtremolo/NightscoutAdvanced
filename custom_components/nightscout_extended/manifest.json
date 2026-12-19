@@ -1,0 +1,13 @@
+{
+  "domain": "nightscout_extended",
+  "name": "Nightscout Extended",
+  "codeowners": ["@djtremolo"],
+  "config_flow": true,
+  "documentation": "https://github.com/djtremolo/ha-nightscout-extended",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/djtremolo/ha-nightscout-extended/issues",
+  "loggers": ["py_nightscout"],
+  "requirements": ["py-nightscout==1.2.2"],
+  "version": "0.1.0"
+}

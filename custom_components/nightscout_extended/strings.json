@@ -1,0 +1,102 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "api_key": "[%key:common::config_flow::data::api_key%]",
+          "glucose_unit": "Glucose unit",
+          "url": "[%key:common::config_flow::data::url%]"
+        },
+        "data_description": {
+          "api_key": "Optional; only use it if your instance is protected (auth_default_roles != readable).",
+          "glucose_unit": "Unit used for blood glucose, target, and predicted glucose entities.",
+          "url": "The address of your Nightscout instance. For example: {example_url}."
+        },
+        "title": "Enter your Nightscout server information."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "basal_zero_temp": {
+        "name": "Basal zero temp"
+      }
+    },
+    "sensor": {
+      "adjusted_isf": {
+        "name": "Adjusted insulin sensitivity"
+      },
+      "basal_effective": {
+        "name": "Basal effective"
+      },
+      "basal_suggested": {
+        "name": "Basal suggested"
+      },
+      "bg_delta": {
+        "name": "BG delta"
+      },
+      "bg_last_reading": {
+        "name": "BG last reading"
+      },
+      "bg_predicted": {
+        "name": "BG predicted"
+      },
+      "bg_target": {
+        "name": "BG target"
+      },
+      "bg_target_high": {
+        "name": "BG target high"
+      },
+      "bg_target_low": {
+        "name": "BG target low"
+      },
+      "bg_trend": {
+        "name": "BG trend",
+        "state": {
+          "falling": "Falling",
+          "falling_quickly": "Falling quickly",
+          "falling_slightly": "Falling slightly",
+          "falling_very_quickly": "Falling very quickly",
+          "not_computable": "Not computable",
+          "rate_out_of_range": "Rate out of range",
+          "rising": "Rising",
+          "rising_quickly": "Rising quickly",
+          "rising_slightly": "Rising slightly",
+          "rising_very_quickly": "Rising very quickly",
+          "steady": "Steady"
+        }
+      },
+      "cob": {
+        "name": "Carbs on board"
+      },
+      "iob": {
+        "name": "Insulin on board"
+      },
+      "profile_basal_pump": {
+        "name": "Profile basal pump"
+      },
+      "profile_basal_scheduled": {
+        "name": "Profile basal scheduled"
+      },
+      "profile_carb_ratio": {
+        "name": "Profile carb ratio"
+      },
+      "smb_enacted": {
+        "name": "SMB enacted"
+      }
+    }
+  },
+  "exceptions": {
+    "update_error": {
+      "message": "Error communicating with the Nightscout server: {error}"
+    }
+  }
+}

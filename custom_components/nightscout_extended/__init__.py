@@ -1,0 +1,78 @@
+"""The Nightscout Extended integration."""
+
+from py_nightscout import Api as NightscoutAPI
+
+from homeassistant.const import CONF_API_KEY, CONF_URL, Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.entity import SLOW_UPDATE_WARNING
+
+from .const import DOMAIN
+from .coordinator import (
+    NightscoutConfigEntry,
+    NightscoutData,
+    NightscoutDeviceStatusCoordinator,
+    NightscoutGlucoseCoordinator,
+    NightscoutProfileCoordinator,
+    NightscoutPropertiesCoordinator,
+    NightscoutStatusCoordinator,
+)
+
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
+_API_TIMEOUT = SLOW_UPDATE_WARNING - 1
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: NightscoutConfigEntry) -> None:
+    """Set up Nightscout from a config entry."""
+    server_url = entry.data[CONF_URL]
+    api_key = entry.data.get(CONF_API_KEY)
+    session = async_get_clientsession(hass)
+    api = NightscoutAPI(server_url, session=session, api_secret=api_key)
+
+    status_coordinator = NightscoutStatusCoordinator(hass, entry, api)
+    await status_coordinator.async_config_entry_first_refresh()
+    status = status_coordinator.data
+
+    glucose_coordinator = NightscoutGlucoseCoordinator(hass, entry, api)
+    await glucose_coordinator.async_config_entry_first_refresh()
+
+    device_status_coordinator = NightscoutDeviceStatusCoordinator(
+        hass, entry, session, server_url, api_key
+    )
+    await device_status_coordinator.async_refresh()
+
+    profile_coordinator = NightscoutProfileCoordinator(
+        hass, entry, session, server_url, api_key
+    )
+    await profile_coordinator.async_refresh()
+
+    properties_coordinator = NightscoutPropertiesCoordinator(
+        hass, entry, session, server_url, api_key
+    )
+    await properties_coordinator.async_refresh()
+
+    entry.runtime_data = NightscoutData(
+        glucose=glucose_coordinator,
+        status=status_coordinator,
+        device_status=device_status_coordinator,
+        profile=profile_coordinator,
+        properties=properties_coordinator,
+    )
+
+    device_registry = dr.async_get(hass)
+    device_registry.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, server_url)},
+        manufacturer="Nightscout Foundation",
+        name=status.name,
+        sw_version=status.version,
+        entry_type=dr.DeviceEntryType.SERVICE,
+    )
+
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: NightscoutConfigEntry) -> None:
+    """Unload a config entry."""
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)

@@ -1,0 +1,67 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "basal_zero_temp": {
+        "default": "mdi:pause-circle"
+      }
+    },
+    "sensor": {
+      "adjusted_isf": {
+        "default": "mdi:axis-arrow"
+      },
+      "basal_effective": {
+        "default": "mdi:water"
+      },
+      "basal_suggested": {
+        "default": "mdi:water-pump"
+      },
+      "bg_delta": {
+        "default": "mdi:delta"
+      },
+      "bg_predicted": {
+        "default": "mdi:chart-line"
+      },
+      "bg_target": {
+        "default": "mdi:target"
+      },
+      "bg_target_high": {
+        "default": "mdi:format-vertical-align-top"
+      },
+      "bg_target_low": {
+        "default": "mdi:format-vertical-align-bottom"
+      },
+      "bg_trend": {
+        "default": "mdi:help",
+        "state": {
+          "falling": "mdi:arrow-down",
+          "falling_quickly": "mdi:chevron-double-down",
+          "falling_slightly": "mdi:arrow-bottom-right",
+          "falling_very_quickly": "mdi:chevron-triple-down",
+          "rising": "mdi:arrow-up",
+          "rising_quickly": "mdi:chevron-double-up",
+          "rising_slightly": "mdi:arrow-top-right",
+          "rising_very_quickly": "mdi:chevron-triple-up",
+          "steady": "mdi:arrow-right"
+        }
+      },
+      "cob": {
+        "default": "mdi:food-apple"
+      },
+      "iob": {
+        "default": "mdi:needle"
+      },
+      "profile_basal_pump": {
+        "default": "mdi:water-percent"
+      },
+      "profile_basal_scheduled": {
+        "default": "mdi:water-percent"
+      },
+      "profile_carb_ratio": {
+        "default": "mdi:food"
+      },
+      "smb_enacted": {
+        "default": "mdi:needle"
+      }
+    }
+  }
+}
