@@ -293,9 +293,7 @@ async def async_setup_entry(
     device_status_coordinator = entry.runtime_data.device_status
     profile_coordinator = entry.runtime_data.profile
     properties_coordinator = entry.runtime_data.properties
-    entities: list[SensorEntity] = [
-        NightscoutSensor(glucose_coordinator, "BG", entry.unique_id)
-    ]
+    entities: list[SensorEntity] = [NightscoutSensor(glucose_coordinator)]
     entities.extend(
         NightscoutGlucoseSensor(glucose_coordinator, description)
         for description in GLUCOSE_SENSORS
@@ -335,19 +333,19 @@ class NightscoutSensor(CoordinatorEntity[NightscoutGlucoseCoordinator], SensorEn
     """Implementation of a Nightscout sensor."""
 
     _attr_device_class = SensorDeviceClass.BLOOD_GLUCOSE_CONCENTRATION
+    _attr_has_entity_name = True
     _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_translation_key = "bg"
 
-    def __init__(
-        self,
-        coordinator: NightscoutGlucoseCoordinator,
-        name: str,
-        unique_id: str | None,
-    ) -> None:
+    def __init__(self, coordinator: NightscoutGlucoseCoordinator) -> None:
         """Initialize the Nightscout sensor."""
         super().__init__(coordinator)
-        self._attr_unique_id = unique_id
-        self._attr_name = name
-        self._glucose_unit = _configured_glucose_unit(coordinator.config_entry)
+        entry = coordinator.config_entry
+        self._attr_unique_id = entry.unique_id or f"{entry.entry_id}_bg"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.data[CONF_URL])}
+        )
+        self._glucose_unit = _configured_glucose_unit(entry)
         self._attr_native_unit_of_measurement = self._glucose_unit
         self._attr_suggested_display_precision = (
             0
