@@ -52,6 +52,30 @@
       "bg_predicted": {
         "name": "BG predicted"
       },
+      "bg_predicted_15min": {
+        "name": "BG predicted 15min"
+      },
+      "bg_predicted_30min": {
+        "name": "BG predicted 30min"
+      },
+      "bg_predicted_60min": {
+        "name": "BG predicted 60min"
+      },
+      "bg_predicted_120min": {
+        "name": "BG predicted 120min"
+      },
+      "bg_predicted_dev_15min": {
+        "name": "BG predicted dev 15min"
+      },
+      "bg_predicted_dev_30min": {
+        "name": "BG predicted dev 30min"
+      },
+      "bg_predicted_dev_60min": {
+        "name": "BG predicted dev 60min"
+      },
+      "bg_predicted_dev_120min": {
+        "name": "BG predicted dev 120min"
+      },
       "bg_target": {
         "name": "BG target"
       },

@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
+from functools import partial
 from typing import Any, override
 
 from py_nightscout.models import SGV, ServerStatus
@@ -45,6 +46,7 @@ from .utils import (
     first_path_value,
     glucose_value,
     nightscout_datetime,
+    prediction_sensor_value,
     profile_schedule_value,
     suggested_basal_value,
 )
@@ -179,6 +181,28 @@ DEVICE_STATUS_SENSORS: tuple[NightscoutDeviceStatusSensorEntityDescription, ...]
             "openaps.enacted.eventualBG",
             "openaps.suggested.eventualBG",
         ),
+    ),
+    *(
+        NightscoutDeviceStatusSensorEntityDescription(
+            key=f"bg_predicted_{minutes}min",
+            translation_key=f"bg_predicted_{minutes}min",
+            device_class=SensorDeviceClass.BLOOD_GLUCOSE_CONCENTRATION,
+            state_class=SensorStateClass.MEASUREMENT,
+            glucose=True,
+            value_fn=partial(prediction_sensor_value, minutes=minutes),
+        )
+        for minutes in (15, 30, 60, 120)
+    ),
+    *(
+        NightscoutDeviceStatusSensorEntityDescription(
+            key=f"bg_predicted_dev_{minutes}min",
+            translation_key=f"bg_predicted_dev_{minutes}min",
+            device_class=SensorDeviceClass.BLOOD_GLUCOSE_CONCENTRATION,
+            state_class=SensorStateClass.MEASUREMENT,
+            glucose=True,
+            value_fn=partial(prediction_sensor_value, minutes=minutes, deviation=True),
+        )
+        for minutes in (15, 30, 60, 120)
     ),
     NightscoutDeviceStatusSensorEntityDescription(
         key="smb_enacted",

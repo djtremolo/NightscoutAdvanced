@@ -21,6 +21,30 @@
       "bg_predicted": {
         "default": "mdi:chart-line"
       },
+      "bg_predicted_15min": {
+        "default": "mdi:chart-line"
+      },
+      "bg_predicted_30min": {
+        "default": "mdi:chart-line"
+      },
+      "bg_predicted_60min": {
+        "default": "mdi:chart-line"
+      },
+      "bg_predicted_120min": {
+        "default": "mdi:chart-line"
+      },
+      "bg_predicted_dev_15min": {
+        "default": "mdi:delta"
+      },
+      "bg_predicted_dev_30min": {
+        "default": "mdi:delta"
+      },
+      "bg_predicted_dev_60min": {
+        "default": "mdi:delta"
+      },
+      "bg_predicted_dev_120min": {
+        "default": "mdi:delta"
+      },
       "bg_target": {
         "default": "mdi:target"
       },

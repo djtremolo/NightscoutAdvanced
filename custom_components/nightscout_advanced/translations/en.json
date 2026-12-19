@@ -31,9 +31,6 @@
             }
         },
         "sensor": {
-            "bg": {
-                "name": "BG"
-            },
             "adjusted_isf": {
                 "name": "Adjusted insulin sensitivity"
             },
@@ -51,6 +48,30 @@
             },
             "bg_predicted": {
                 "name": "BG predicted"
+            },
+            "bg_predicted_120min": {
+                "name": "BG predicted 120min"
+            },
+            "bg_predicted_15min": {
+                "name": "BG predicted 15min"
+            },
+            "bg_predicted_30min": {
+                "name": "BG predicted 30min"
+            },
+            "bg_predicted_60min": {
+                "name": "BG predicted 60min"
+            },
+            "bg_predicted_dev_120min": {
+                "name": "BG predicted dev 120min"
+            },
+            "bg_predicted_dev_15min": {
+                "name": "BG predicted dev 15min"
+            },
+            "bg_predicted_dev_30min": {
+                "name": "BG predicted dev 30min"
+            },
+            "bg_predicted_dev_60min": {
+                "name": "BG predicted dev 60min"
             },
             "bg_target": {
                 "name": "BG target"
@@ -94,6 +115,18 @@
             },
             "smb_enacted": {
                 "name": "SMB enacted"
+            },
+            "target_range_bottom": {
+                "name": "Target range bottom"
+            },
+            "target_range_top": {
+                "name": "Target range top"
+            },
+            "urgent_high_threshold": {
+                "name": "Urgent high threshold"
+            },
+            "urgent_low_threshold": {
+                "name": "Urgent low threshold"
             }
         }
     },

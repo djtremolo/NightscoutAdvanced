@@ -51,6 +51,39 @@ def suggested_basal_value(properties: dict[str, Any] | None) -> Any:
     return get_path(properties, "basal.current.totalbasal")
 
 
+def prediction_sensor_value(
+    status: dict[str, Any] | None,
+    profiles: list[dict[str, Any]] | None,
+    *,
+    minutes: int,
+    deviation: bool = False,
+) -> float | None:
+    """Return a prediction for use as a sensor description callback."""
+    return prediction_value(status, minutes, deviation)
+
+
+def prediction_value(
+    status: dict[str, Any] | None, minutes: int, deviation: bool = False
+) -> float | None:
+    """Return IOB/ZT prediction average or signed deviation at a horizon."""
+    index = minutes // 5
+    iob_values = get_path(status, "openaps.suggested.predBGs.IOB")
+    zero_temp_values = get_path(status, "openaps.suggested.predBGs.ZT")
+    if not isinstance(iob_values, list) or not isinstance(zero_temp_values, list):
+        return None
+    if index >= len(iob_values) or index >= len(zero_temp_values):
+        return None
+    iob_value = iob_values[index]
+    zero_temp_value = zero_temp_values[index]
+    if not isinstance(iob_value, (int, float)) or not isinstance(
+        zero_temp_value, (int, float)
+    ):
+        return None
+    if deviation:
+        return float(iob_value) - float(zero_temp_value)
+    return (float(iob_value) + float(zero_temp_value)) / 2
+
+
 def is_zero_temp_basal(properties: dict[str, Any] | None) -> bool:
     """Return whether calculated properties report an active zero temp basal."""
     treatment = get_path(properties, "basal.current.treatment")
